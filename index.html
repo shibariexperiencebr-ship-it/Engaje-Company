@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Engaje Company | Arquitetura Comercial Digital - Transforme sua competência técnica em autoridade digital." />
+    <meta name="theme-color" content="#99ff00" />
+    
+    <!-- FAVICON -->
+    <!-- Certifique-se de ter o arquivo na pasta: public_html/assets/img/favicon-32x32.png -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+
+    <title>Engaje Company | Arquitetura Comercial Digital</title>
+    
+    <!-- TAILWIND CSS (Framework de Estilo) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FONTES (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- ÍCONES (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CONFIGURAÇÃO DO TEMA -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+            },
+            colors: {
+              bg: { deep: '#000000', card: '#0a0a0a', surface: '#111111' },
+              brand: { neon: '#99ff00', dim: 'rgba(153, 255, 0, 0.1)', hover: '#88e600' },
+              text: { main: '#ffffff', dim: '#a0a0a0', dark: '#444444' },
+              border: { light: '#1a1a1a', hover: '#333333' }
+            },
+            backgroundImage: {
+              'radial-hero': 'radial-gradient(circle at center, #111111 0%, #000000 100%)',
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body { background-color: #000000; color: #ffffff; }
+      /* Remove setinha padrão do details/summary */
+      details > summary { list-style: none; }
+      details > summary::-webkit-details-marker { display: none; }
+      
+      /* Scrollbar personalizada */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #000; }
+      ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #555; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+</head>
+<body class="bg-bg-deep text-text-main antialiased overflow-x-hidden selection:bg-brand-neon selection:text-black flex flex-col min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full transition-all duration-300 z-50 border-b border-transparent py-6">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer group">
+                    <i data-lucide="triangle" class="h-6 w-6 text-brand-neon fill-brand-neon rotate-180 group-hover:rotate-0 transition-transform duration-500"></i>
+                    <span class="font-bold text-lg text-white tracking-widest uppercase">
+                        Engaje<span class="text-brand-neon">Company</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#hero" class="text-xs font-medium text-text-dim hover:text-white uppercase tracking-widest transition-colors">O Problema</a>
+                    <a href="#pilares" class="text-xs font-medium text-text-dim hover:text-white uppercase tracking-widest transition-colors">Pilares</a>
+                    <a href="#trilha" class="text-xs font-medium text-text-dim hover:text-white uppercase tracking-widest transition-colors">Metodologia</a>
+                    <a href="#depoimentos" class="text-xs font-medium text-text-dim hover:text-white uppercase tracking-widest transition-colors">Depoimentos</a>
+                    <a href="#faq" class="text-xs font-medium text-text-dim hover:text-white uppercase tracking-widest transition-colors">Dúvidas</a>
+                    <a href="#investimento" class="px-6 py-2 border border-brand-neon text-brand-neon text-xs font-bold uppercase tracking-widest hover:bg-brand-neon hover:text-black transition-all transform hover:scale-105">Consultoria</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-brand-neon transition-colors p-2">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-bg-deep/95 backdrop-blur-xl z-40 flex flex-col justify-center items-center space-y-8 hidden opacity-0 transition-opacity duration-300">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-white hover:text-brand-neon p-2">
+                <i data-lucide="x" class="h-8 w-8"></i>
+            </button>
+            <a href="#hero" class="mobile-link text-xl tracking-widest uppercase text-white hover:text-brand-neon transition-colors">O Problema</a>
+            <a href="#pilares" class="mobile-link text-xl tracking-widest uppercase text-white hover:text-brand-neon transition-colors">Pilares</a>
+            <a href="#trilha" class="mobile-link text-xl tracking-widest uppercase text-white hover:text-brand-neon transition-colors">Metodologia</a>
+            <a href="#depoimentos" class="mobile-link text-xl tracking-widest uppercase text-white hover:text-brand-neon transition-colors">Depoimentos</a>
+            <a href="#faq" class="mobile-link text-xl tracking-widest uppercase text-white hover:text-brand-neon transition-colors">Dúvidas</a>
+            <a href="#investimento" class="mobile-link text-xl tracking-widest uppercase text-brand-neon font-bold border border-brand-neon px-8 py-3">Consultoria</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+        
+        <!-- HERO SECTION -->
+        <section id="hero" class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative overflow-hidden bg-radial-hero pt-20">
+            <div class="mb-12 relative group cursor-default animate-fade-in-up">
+                <div class="w-32 h-32 md:w-40 md:h-40 border border-border-light rounded-full flex items-center justify-center bg-bg-card hover:border-brand-neon transition-colors duration-500 mx-auto overflow-hidden shadow-2xl">
+                    <div class="text-center">
+                        <span class="block text-[10px] text-text-dark font-mono mb-2 tracking-wider">LOGO</span>
+                        <div class="w-16 h-1 bg-white/10 rounded-full mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold text-white mb-8 tracking-tighter leading-[1.1] max-w-5xl mx-auto animate-fade-in-up">
+                Sua empresa é Líder no Mundo Real, <br />
+                mas parece <span class="text-brand-neon">Amadora no Digital?</span>
+            </h1>
+            
+            <p class="text-lg sm:text-xl text-text-dim max-w-2xl mx-auto mb-12 font-light animate-fade-in-up delay-100">
+                Seja a primeira escolha de quem realmente quer seu produto e receba até <span class="text-white font-medium">126% mais chamadas</span> de clientes em potencial.
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-4 animate-fade-in-up delay-200">
+                <a href="#investimento" class="group inline-flex items-center justify-center px-10 py-5 bg-brand-neon text-black text-sm font-black uppercase tracking-widest hover:bg-white transition-all transform hover:scale-105 rounded-sm shadow-[0_0_20px_rgba(153,255,0,0.3)] hover:shadow-[0_0_30px_rgba(153,255,0,0.5)]">
+                    Consultoria para minha empresa
+                    <i data-lucide="arrow-right" class="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                
+                <a href="#trilha" class="group inline-flex items-center justify-center px-10 py-5 border border-border-light text-white text-sm font-bold uppercase tracking-widest hover:border-brand-neon hover:text-brand-neon transition-all rounded-sm bg-black/50 backdrop-blur-sm">
+                    Entender Metodologia
+                </a>
+            </div>
+
+            <div class="mt-16 text-[10px] sm:text-xs tracking-[0.2em] text-text-dark font-mono font-bold uppercase animate-fade-in-up delay-300">
+                — Exclusividade Territorial Garantida —
+            </div>
+        </section>
+
+        <!-- PILARES -->
+        <section id="pilares" class="py-24 bg-bg-deep border-t border-border-light relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="mb-20 pl-6 border-l-2 border-brand-neon">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight tracking-tight">
+                        Sua competência real, <br />
+                        <span class="text-brand-neon">amada por quem te pesquisa.</span>
+                    </h2>
+                    <p class="text-text-dim max-w-2xl text-lg font-light">
+                        Diferente das agências que vendem "postzinhos" inúteis, a Engaje aplica uma reforma estrutural baseada em processos industriais e IA.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Pilar 1 -->
+                    <div class="bg-bg-card border border-border-light p-8 md:p-10 hover:border-brand-neon transition-all duration-500 group flex flex-col h-full hover:-translate-y-2">
+                        <div class="font-mono text-brand-neon text-xs mb-6 tracking-widest bg-brand-dim inline-block px-2 py-1 w-fit rounded">01. GESTÃO</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Delegue o Caos Digital</h3>
+                        <p class="text-sm text-brand-neon mb-6 opacity-80 uppercase tracking-wide text-[10px]">Nós assumimos a "obra".</p>
+                        <p class="text-text-dim text-sm leading-relaxed mt-4 flex-grow">Enquanto você foca no faturamento, nossa equipe cuida de cada rachadura na sua vitrine 24h por dia.</p>
+                    </div>
+                    <!-- Pilar 2 -->
+                    <div class="bg-bg-card border border-border-light p-8 md:p-10 hover:border-brand-neon transition-all duration-500 group flex flex-col h-full hover:-translate-y-2">
+                        <div class="font-mono text-brand-neon text-xs mb-6 tracking-widest bg-brand-dim inline-block px-2 py-1 w-fit rounded">02. STATUS</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Referência de Elite</h3>
+                        <p class="text-sm text-brand-neon mb-6 opacity-80 uppercase tracking-wide text-[10px]">Sua marca respeitada.</p>
+                        <p class="text-text-dim text-sm leading-relaxed mt-4 flex-grow">Transformamos sua excelência técnica em uma marca que as pessoas respeitam, recomendam e sentem orgulho de consumir.</p>
+                    </div>
+                    <!-- Pilar 3 -->
+                    <div class="bg-bg-card border border-border-light p-8 md:p-10 hover:border-brand-neon transition-all duration-500 group flex flex-col h-full hover:-translate-y-2">
+                        <div class="font-mono text-brand-neon text-xs mb-6 tracking-widest bg-brand-dim inline-block px-2 py-1 w-fit rounded">03. ENTREGA</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Diário da Obra</h3>
+                        <p class="text-sm text-brand-neon mb-6 opacity-80 uppercase tracking-wide text-[10px]">Transparência total.</p>
+                        <p class="text-text-dim text-sm leading-relaxed mt-4 flex-grow">Acompanhe cada etapa da sua reforma digital através do nosso Diário de Obra semanal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRILHA / METODOLOGIA -->
+        <section id="trilha" class="py-24 bg-bg-surface">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-center text-2xl md:text-3xl font-bold text-white mb-20 tracking-widest uppercase">
+                    Nossa Trilha de <span class="text-brand-neon">Autoridade</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="relative bg-bg-deep border-l-2 border-brand-neon p-8 hover:bg-bg-card transition-colors duration-300 group hover:shadow-lg">
+                        <div class="absolute top-4 right-4 text-bg-surface text-4xl font-black opacity-50 select-none group-hover:text-border-light transition-colors">01</div>
+                        <h4 class="text-brand-neon font-bold text-sm uppercase tracking-wide mb-4 pr-6">A FUNDAÇÃO | Otimização</h4>
+                        <p class="text-text-dim text-sm leading-relaxed">Varredura técnica para estancar erros que entregam seus clientes para a concorrência.</p>
+                    </div>
+                    <div class="relative bg-bg-deep border-l-2 border-brand-neon p-8 hover:bg-bg-card transition-colors duration-300 group hover:shadow-lg">
+                        <div class="absolute top-4 right-4 text-bg-surface text-4xl font-black opacity-50 select-none group-hover:text-border-light transition-colors">02</div>
+                        <h4 class="text-brand-neon font-bold text-sm uppercase tracking-wide mb-4 pr-6">A REFORMA | Fachada</h4>
+                        <p class="text-text-dim text-sm leading-relaxed">Construímos uma vitrine que elimina a necessidade de dar descontos.</p>
+                    </div>
+                    <div class="relative bg-bg-deep border-l-2 border-brand-neon p-8 hover:bg-bg-card transition-colors duration-300 group hover:shadow-lg">
+                        <div class="absolute top-4 right-4 text-bg-surface text-4xl font-black opacity-50 select-none group-hover:text-border-light transition-colors">03</div>
+                        <h4 class="text-brand-neon font-bold text-sm uppercase tracking-wide mb-4 pr-6">A SINALIZAÇÃO | Enxoval</h4>
+                        <p class="text-text-dim text-sm leading-relaxed">Estrutura fixa que educa e vende 24h por dia, sem te tornar escravo de postagens.</p>
+                    </div>
+                    <div class="relative bg-bg-deep border-l-2 border-brand-neon p-8 hover:bg-bg-card transition-colors duration-300 group hover:shadow-lg">
+                        <div class="absolute top-4 right-4 text-bg-surface text-4xl font-black opacity-50 select-none group-hover:text-border-light transition-colors">04</div>
+                        <h4 class="text-brand-neon font-bold text-sm uppercase tracking-wide mb-4 pr-6">A VITRINE VIVA | Cerco</h4>
+                        <p class="text-text-dim text-sm leading-relaxed">Efeito de Gigantismo no seu bairro através de inteligência geográfica.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEPOIMENTOS -->
+        <section id="depoimentos" class="py-24 bg-bg-surface border-t border-border-light">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-center text-3xl font-bold text-white mb-16 tracking-tight">O que dizem os <span class="text-brand-neon">Líderes</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-bg-card p-8 border border-border-light rounded-sm hover:border-brand-dim transition-all duration-300 hover:-translate-y-1">
+                       <i data-lucide="quote" class="text-brand-neon opacity-20 w-10 h-10 mb-6"></i>
+                       <p class="text-text-dim text-sm italic mb-8 h-24 overflow-y-auto">"A Engaje não só arrumou a casa, como trouxe clientes que antes nem respondiam nossas propostas."</p>
+                       <div class="border-t border-border-light pt-6 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-border-light flex items-center justify-center text-text-dark">
+                                <i data-lucide="user" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold text-sm">Ricardo M.</p>
+                                <p class="text-[10px] text-brand-neon uppercase tracking-wide">Construtora Vanguarda</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-bg-card p-8 border border-border-light rounded-sm hover:border-brand-dim transition-all duration-300 hover:-translate-y-1">
+                       <i data-lucide="quote" class="text-brand-neon opacity-20 w-10 h-10 mb-6"></i>
+                       <p class="text-text-dim text-sm italic mb-8 h-24 overflow-y-auto">"Hoje minha agenda está lotada de pacientes particulares, sem depender de convênio. A equipe entendeu que vendo seriedade."</p>
+                       <div class="border-t border-border-light pt-6 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-border-light flex items-center justify-center text-text-dark">
+                                <i data-lucide="user" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold text-sm">Dra. Juliana C.</p>
+                                <p class="text-[10px] text-brand-neon uppercase tracking-wide">Clínica Integrada</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-bg-card p-8 border border-border-light rounded-sm hover:border-brand-dim transition-all duration-300 hover:-translate-y-1">
+                       <i data-lucide="quote" class="text-brand-neon opacity-20 w-10 h-10 mb-6"></i>
+                       <p class="text-text-dim text-sm italic mb-8 h-24 overflow-y-auto">"Pararam de vender post e começaram a vender minha empresa. O Diário de Obra semanal me deixa tranquilo."</p>
+                       <div class="border-t border-border-light pt-6 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-border-light flex items-center justify-center text-text-dark">
+                                <i data-lucide="user" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold text-sm">Carlos E.</p>
+                                <p class="text-[10px] text-brand-neon uppercase tracking-wide">Logística Express</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INVESTIMENTO -->
+        <section id="investimento" class="py-24 bg-bg-deep border-t border-border-light">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">O Investimento para <span class="text-brand-neon">Dominar sua Região</span></h2>
+                
+                <div class="bg-gradient-to-br from-bg-surface to-bg-deep border border-border-light rounded-2xl p-8 md:p-12 relative overflow-hidden hover:border-brand-neon transition-all mt-12 group">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-brand-neon shadow-[0_0_50px_rgba(153,255,0,0.5)] group-hover:shadow-[0_0_80px_rgba(153,255,0,0.8)] transition-all duration-500"></div>
+                    <p class="text-text-dim italic mb-10 text-lg">"O valor deste contrato é menor do que o lucro de uma única venda perdida por amadorismo."</p>
+                    
+                    <p class="text-xs text-text-dark font-mono uppercase tracking-widest mb-10">(Ciclo de 90 dias - Gestão de Posicionamento)</p>
+
+                    <a href="https://wa.me/5500000000000" target="_blank" class="inline-block w-full md:w-auto px-12 py-4 bg-brand-neon text-black font-black uppercase tracking-widest hover:bg-white transition-all rounded-sm mb-8 shadow-lg">Iniciar Contrato Agora</a>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left max-w-lg mx-auto text-sm text-text-dim">
+                        <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neon"></i><span>Engenharia de Execução</span></div>
+                        <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neon"></i><span>Exclusividade Territorial</span></div>
+                        <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neon"></i><span>Relatórios Semanais</span></div>
+                        <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neon"></i><span>Suporte Consultivo</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="py-24 bg-bg-deep border-t border-border-light">
+            <div class="max-w-4xl mx-auto px-6">
+                <h2 class="text-2xl font-bold text-white mb-12 uppercase border-l-4 border-brand-neon pl-4">Dúvidas Frequentes</h2>
+                <div class="space-y-4">
+                    <!-- FAQ 1 -->
+                    <details class="bg-bg-card border border-border-light p-6 rounded-sm group cursor-pointer transition-all duration-300 open:border-brand-dim open:bg-bg-surface">
+                        <summary class="text-white font-bold flex justify-between items-center select-none list-none">
+                            <span class="flex gap-4 items-center"><span class="text-brand-neon font-mono text-sm">01.</span> Isso é apenas gestão de redes sociais?</span>
+                            <i data-lucide="chevron-down" class="group-open:rotate-180 transition-transform duration-300"></i>
+                        </summary>
+                        <p class="text-text-dim text-sm mt-4 pl-10 leading-relaxed">Não. Gestão de redes sociais foca em 'postar'. Nós focamos em Arquitetura Comercial. Reestruturamos sua percepção de valor, copy de vendas, funil de atendimento e autoridade visual. O post é apenas a consequência, não a estratégia.</p>
+                    </details>
+                    <!-- FAQ 2 -->
+                    <details class="bg-bg-card border border-border-light p-6 rounded-sm group cursor-pointer transition-all duration-300 open:border-brand-dim open:bg-bg-surface">
+                        <summary class="text-white font-bold flex justify-between items-center select-none list-none">
+                            <span class="flex gap-4 items-center"><span class="text-brand-neon font-mono text-sm">02.</span> Meu negócio é B2B, funciona?</span>
+                            <i data-lucide="chevron-down" class="group-open:rotate-180 transition-transform duration-300"></i>
+                        </summary>
+                        <p class="text-text-dim text-sm mt-4 pl-10 leading-relaxed">Perfeitamente. O decisor B2B pesquisa sua reputação antes de fechar contratos de alto valor. Se sua vitrine digital parece amadora, ele assume que sua entrega também será.</p>
+                    </details>
+                    <!-- FAQ 3 -->
+                    <details class="bg-bg-card border border-border-light p-6 rounded-sm group cursor-pointer transition-all duration-300 open:border-brand-dim open:bg-bg-surface">
+                        <summary class="text-white font-bold flex justify-between items-center select-none list-none">
+                            <span class="flex gap-4 items-center"><span class="text-brand-neon font-mono text-sm">03.</span> Preciso gravar vídeos todo dia?</span>
+                            <i data-lucide="chevron-down" class="group-open:rotate-180 transition-transform duration-300"></i>
+                        </summary>
+                        <p class="text-text-dim text-sm mt-4 pl-10 leading-relaxed">Não. Criamos o 'Enxoval Digital', uma estrutura fixa que vende por você. Você não vira refém do algoritmo.</p>
+                    </details>
+                    <!-- FAQ 4 -->
+                    <details class="bg-bg-card border border-border-light p-6 rounded-sm group cursor-pointer transition-all duration-300 open:border-brand-dim open:bg-bg-surface">
+                        <summary class="text-white font-bold flex justify-between items-center select-none list-none">
+                            <span class="flex gap-4 items-center"><span class="text-brand-neon font-mono text-sm">04.</span> Quanto tempo para ver resultados?</span>
+                            <i data-lucide="chevron-down" class="group-open:rotate-180 transition-transform duration-300"></i>
+                        </summary>
+                        <p class="text-text-dim text-sm mt-4 pl-10 leading-relaxed">A percepção de autoridade é imediata após a 'Reforma da Fachada' (30 dias). Leads mais qualificados surgem no primeiro ciclo trimestral.</p>
+                    </details>
+                    <!-- FAQ 5 -->
+                    <details class="bg-bg-card border border-border-light p-6 rounded-sm group cursor-pointer transition-all duration-300 open:border-brand-dim open:bg-bg-surface">
+                        <summary class="text-white font-bold flex justify-between items-center select-none list-none">
+                            <span class="flex gap-4 items-center"><span class="text-brand-neon font-mono text-sm">05.</span> Por que o valor é mensal?</span>
+                            <i data-lucide="chevron-down" class="group-open:rotate-180 transition-transform duration-300"></i>
+                        </summary>
+                        <p class="text-text-dim text-sm mt-4 pl-10 leading-relaxed">A construção de autoridade exige manutenção. O contrato mensal garante a 'Engenharia de Execução' contínua e ajustes de rota semanais.</p>
+                    </details>
+                    <!-- FAQ 6 -->
+                    <details class="bg-bg-card border border-border-light p-6 rounded-sm group cursor-pointer transition-all duration-300 open:border-brand-dim open:bg-bg-surface">
+                        <summary class="text-white font-bold flex justify-between items-center select-none list-none">
+                            <span class="flex gap-4 items-center"><span class="text-brand-neon font-mono text-sm">06.</span> Como funciona a exclusividade?</span>
+                            <i data-lucide="chevron-down" class="group-open:rotate-180 transition-transform duration-300"></i>
+                        </summary>
+                        <p class="text-text-dim text-sm mt-4 pl-10 leading-relaxed">Não atendemos seus concorrentes diretos num raio de atuação pré-definido enquanto o contrato estiver ativo.</p>
+                    </details>
+                    <!-- FAQ 7 -->
+                    <details class="bg-bg-card border border-border-light p-6 rounded-sm group cursor-pointer transition-all duration-300 open:border-brand-dim open:bg-bg-surface">
+                        <summary class="text-white font-bold flex justify-between items-center select-none list-none">
+                            <span class="flex gap-4 items-center"><span class="text-brand-neon font-mono text-sm">07.</span> Tenho pouco tempo para aprovar.</span>
+                            <i data-lucide="chevron-down" class="group-open:rotate-180 transition-transform duration-300"></i>
+                        </summary>
+                        <p class="text-text-dim text-sm mt-4 pl-10 leading-relaxed">Nosso processo é industrial. Você aprova a linha editorial macro em 30 minutos mensais. O resto é 100% nosso.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER MAIS COMPLETO -->
+    <footer class="bg-bg-card border-t border-border-light pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <!-- Coluna Marca -->
+                <div class="md:col-span-1">
+                    <h3 class="text-white font-bold text-lg mb-6 tracking-wide">
+                        Engaje<span class="text-brand-neon">Company</span>
+                    </h3>
+                    <p class="text-text-dim text-sm leading-relaxed mb-6">
+                        Consultoria de Arquitetura Comercial Digital. Transformamos competência técnica em autoridade de mercado indiscutível.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://instagram.com/engajecompany" target="_blank" class="text-text-dim hover:text-brand-neon transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10"><i data-lucide="instagram" class="h-4 w-4"></i></a>
+                        <a href="https://linkedin.com/company/engajecompany" target="_blank" class="text-text-dim hover:text-brand-neon transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10"><i data-lucide="linkedin" class="h-4 w-4"></i></a>
+                        <a href="https://facebook.com/engajecompany" target="_blank" class="text-text-dim hover:text-brand-neon transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Coluna Navegação -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-widest mb-6">Navegação</h4>
+                    <ul class="space-y-3 text-sm text-text-dim">
+                        <li><a href="#hero" class="hover:text-brand-neon transition-colors">Início</a></li>
+                        <li><a href="#pilares" class="hover:text-brand-neon transition-colors">Nossos Pilares</a></li>
+                        <li><a href="#trilha" class="hover:text-brand-neon transition-colors">Metodologia</a></li>
+                        <li><a href="#depoimentos" class="hover:text-brand-neon transition-colors">Casos de Sucesso</a></li>
+                        <li><a href="#faq" class="hover:text-brand-neon transition-colors">Perguntas Frequentes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna Legal -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-widest mb-6">Legal</h4>
+                    <ul class="space-y-3 text-sm text-text-dim">
+                        <li><a href="#" class="hover:text-brand-neon transition-colors">Termos de Uso</a></li>
+                        <li><a href="#" class="hover:text-brand-neon transition-colors">Política de Privacidade</a></li>
+                        <li><a href="#" class="hover:text-brand-neon transition-colors">Soberania Regional</a></li>
+                        <li><a href="#investimento" class="hover:text-brand-neon transition-colors">Contratar</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna Newsletter -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-widest mb-6">Atualizações</h4>
+                    <p class="text-text-dim text-xs mb-4">Receba insights sobre posicionamento de mercado quinzenalmente.</p>
+                    <form class="flex flex-col gap-2" onsubmit="event.preventDefault(); alert('Inscrito com sucesso!');">
+                        <input type="email" placeholder="Seu e-mail corporativo" class="bg-bg-deep border border-border-light text-white text-sm px-4 py-3 focus:border-brand-neon outline-none rounded-sm transition-colors" required>
+                        <button type="submit" class="bg-white text-black text-xs font-bold uppercase tracking-widest py-3 hover:bg-brand-neon transition-colors rounded-sm">Inscrever-se</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-border-light pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-text-dark text-[10px] font-mono">
+                    © <script>document.write(new Date().getFullYear())</script> Engaje Company. Todos os direitos reservados.
+                </p>
+                <a href="#hero" class="text-brand-neon text-[10px] font-bold uppercase tracking-[0.2em] hover:text-white transition-colors flex items-center gap-2">
+                    Voltar ao topo <i data-lucide="arrow-up" class="w-3 h-3"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- POPUP SAÍDA -->
+    <div id="exit-popup" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-bg-card border border-brand-neon max-w-lg w-full p-8 rounded-lg relative shadow-[0_0_50px_rgba(153,255,0,0.15)] transform scale-95 transition-transform duration-300" id="exit-popup-card">
+            <button id="close-popup-btn" class="absolute top-4 right-4 text-text-dim hover:text-white transition-colors p-2">
+                <i data-lucide="x" class="h-6 w-6"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-6 text-brand-neon animate-pulse">
+                <i data-lucide="alert-triangle" class="h-8 w-8"></i>
+                <span class="text-sm font-bold uppercase tracking-widest">Espere um momento</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-4">Seu concorrente espera que você ignore isso.</h3>
+            <p class="text-text-dim mb-8 leading-relaxed">Você está prestes a sair sem descobrir onde sua vitrine digital está falhando. Não deixe dinheiro na mesa.</p>
+            <div class="flex flex-col gap-3">
+                 <a href="https://wa.me/5500000000000?text=Quero%20agendar%20um%20diagnostico%20gratuito" target="_blank" class="w-full py-4 bg-brand-neon text-black font-black uppercase text-center tracking-widest hover:bg-white transition-colors rounded-sm">Agendar Diagnóstico Rápido</a>
+                 <button id="dismiss-popup-btn" class="text-xs text-text-dark hover:text-white underline mt-2">Prefiro continuar perdendo vendas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHATSAPP FLUTUANTE MODERNO -->
+    <div class="fixed bottom-6 right-6 z-[90] group flex flex-col items-end gap-2">
+        <!-- Tooltip -->
+        <div class="bg-white text-black text-xs font-bold px-4 py-2 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-x-4 group-hover:translate-x-0 transform mb-1 mr-2 pointer-events-none">
+            Fale com um Consultor
+            <div class="absolute bottom-[-6px] right-4 w-3 h-3 bg-white rotate-45 transform"></div>
+        </div>
+        
+        <!-- Botão -->
+        <a href="https://wa.me/5500000000000" target="_blank" class="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_4px_14px_0_rgba(37,211,102,0.39)] transition-all duration-300 hover:scale-110 hover:shadow-[0_6px_20px_rgba(37,211,102,0.23)] hover:-translate-y-1">
+            <!-- Efeito Pulse -->
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-30"></span>
+            
+            <!-- Ícone -->
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7 relative z-10">
+                <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.964 9.964 0 001.333 4.993L2 22l5.233-1.373a9.992 9.992 0 004.779 1.216h.004c5.505 0 9.988-4.478 9.99-9.984 0-2.669-1.037-5.176-2.922-7.062A9.936 9.936 0 0012.012 2zm5.952 14.376c-.245.688-1.428 1.325-1.996 1.41-.568.086-1.31.118-2.12-.138-2.618-.826-4.329-3.486-4.46-3.662-.131-.176-1.066-1.416-1.066-2.7s.677-1.905.918-2.164c.24-.26.634-.325.845-.325.21 0 .42.003.603.009.192.006.45.072.68.625.242.578.828 2.03.898 2.177.07.147.118.32.023.51-.095.19-.142.308-.28.468-.14.162-.294.36-.42.483-.142.135-.29.282-.125.568.165.287.733 1.21 1.574 1.96.862.766 1.587 1.026 1.812 1.13.226.104.36.09.495-.065.134-.155.578-.673.733-.904.155-.23.31-.192.52-.114.21.078 1.33.628 1.558.742.228.114.38.172.436.268.056.097.056.56-.19 1.248z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- SCRIPTS DE LÓGICA -->
+    <script>
+        // Inicializa Ícones
+        lucide.createIcons();
+
+        // --- Menu Mobile ---
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        
+        function toggleMenu() {
+            const isHidden = menu.classList.contains('hidden');
+            if(isHidden) {
+                menu.classList.remove('hidden');
+                setTimeout(() => menu.classList.remove('opacity-0'), 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                menu.classList.add('opacity-0');
+                setTimeout(() => {
+                    menu.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }, 300);
+            }
+        }
+        
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', toggleMenu));
+
+        // --- Navbar Sticky Blur ---
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 20) {
+                nav.classList.add('bg-bg-deep/80', 'backdrop-blur-md', 'border-border-light', 'py-4', 'shadow-lg');
+                nav.classList.remove('border-transparent', 'py-6');
+            } else {
+                nav.classList.remove('bg-bg-deep/80', 'backdrop-blur-md', 'border-border-light', 'py-4', 'shadow-lg');
+                nav.classList.add('border-transparent', 'py-6');
+            }
+        });
+
+        // --- Popup Exit Intent ---
+        const popup = document.getElementById('exit-popup');
+        const popupCard = document.getElementById('exit-popup-card');
+        const closePopupBtn = document.getElementById('close-popup-btn');
+        const dismissPopupBtn = document.getElementById('dismiss-popup-btn');
+        let hasShownPopup = false;
+
+        function showPopup() {
+            if(hasShownPopup) return;
+            popup.classList.remove('hidden');
+            setTimeout(() => {
+                popup.classList.remove('opacity-0');
+                popupCard.classList.remove('scale-95');
+                popupCard.classList.add('scale-100');
+            }, 10);
+            hasShownPopup = true;
+        }
+
+        function closePopup() {
+            popup.classList.add('opacity-0');
+            popupCard.classList.add('scale-95');
+            popupCard.classList.remove('scale-100');
+            setTimeout(() => popup.classList.add('hidden'), 300);
+        }
+
+        document.addEventListener('mouseleave', (e) => {
+            if(e.clientY <= 0) showPopup();
+        });
+
+        closePopupBtn.addEventListener('click', closePopup);
+        dismissPopupBtn.addEventListener('click', closePopup);
+        popup.addEventListener('click', (e) => {
+            if(e.target === popup) closePopup();
+        });
+    </script>
+</body>
+</html>
